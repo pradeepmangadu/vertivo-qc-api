@@ -5,7 +5,7 @@ it shares no code with the frontend (`vertivo-qc-web`); they only talk over HTTP
 
 ## 1. Supabase setup
 1. Create a Supabase project.
-2. In the SQL editor run, in order: `supabase/migrations/001_schema.sql` → `002_rls_lockdown.sql` → `003_storage.sql` → `004_seed_checklist.sql` (147 items).
+2. In the SQL editor run, in order: `supabase/migrations/001_schema.sql` → `002_rls_lockdown.sql` → `003_storage.sql` → `004_seed_checklist.sql` (147 items) → `005_inspection_record_material_type.sql`.
 3. Authentication → Users → **Add user** (email + password) for each inspector. **Disable public sign-ups** (Authentication → Providers → Email → "Allow new users to sign up" off).
 4. Promote an admin (SQL editor): `update public.profiles set role = 'admin' where id = '<user uuid>';`
 

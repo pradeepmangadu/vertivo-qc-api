@@ -20,4 +20,13 @@ describe('input validation', () => {
     expect(() => recordSchema.parse({ ...ok, remarks: 'x'.repeat(501) })).toThrow();
     expect(() => recordSchema.parse({ ...ok, photo_path: '../../etc' })).toThrow();
   });
+  it('accepts supported material types or null and rejects other values', () => {
+    const ok = { qty_sent: 1, actual_condition: '', inspection: null, remarks: '' };
+    expect(recordSchema.parse({ ...ok, material_type: 'MS With Powder Coated' }).material_type)
+      .toBe('MS With Powder Coated');
+    expect(recordSchema.parse({ ...ok, material_type: 'Stainless Steel (SS)' }).material_type)
+      .toBe('Stainless Steel (SS)');
+    expect(recordSchema.parse({ ...ok, material_type: null }).material_type).toBeNull();
+    expect(() => recordSchema.parse({ ...ok, material_type: 'Aluminum' })).toThrow();
+  });
 });

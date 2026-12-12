@@ -3,7 +3,7 @@ import { supabaseAdmin as db } from '../../config/supabase.js';
 import { HttpError, many, one, unwrap } from '../../utils/errors.js';
 import { logger } from '../../utils/logger.js';
 
-const COLS = 'item_id, qty_sent, actual_condition, inspection, remarks, version, photo_path';
+const COLS = 'item_id, qty_sent, actual_condition, inspection, remarks, material_type, version, photo_path';
 const SIGNED_URL_TTL = 300; // seconds
 
 /** Replaces the internal storage path with a short-lived signed URL. photo_path never leaves the server. */
@@ -22,7 +22,14 @@ export async function listRecords(deliveryId: string) {
   return withPhotoUrls(many(await db.from('inspection_records').select(COLS).eq('delivery_id', deliveryId)));
 }
 
-interface RecordInput { qty_sent: number | null; actual_condition: string; inspection: string | null; remarks: string; version?: number }
+interface RecordInput {
+  qty_sent: number | null;
+  actual_condition: string;
+  inspection: string | null;
+  remarks: string;
+  material_type?: 'MS With Powder Coated' | 'Stainless Steel (SS)' | null;
+  version?: number;
+}
 
 export async function upsertRecord(deliveryId: string, itemId: number, userId: string, input: RecordInput) {
   const { version, ...fields } = input;
