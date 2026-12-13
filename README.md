@@ -37,7 +37,7 @@ The Blueprint uses `npm ci --include=dev && npm run build`, `npm start`, and `/h
 | GET | /checklist | sections + items |
 | GET/POST | /deliveries | list (own, or all for admin) / create |
 | GET/PATCH | /deliveries/:id | PATCH needs `version` |
-| DELETE | /deliveries/:id | admin only, soft delete |
+| DELETE | /deliveries/:id | soft delete (own, or any for admin) |
 | GET | /deliveries/:id/records | with short-lived photo URLs |
 | PUT | /deliveries/:id/records/:itemId | autosave target; `version` for existing rows |
 | POST/DELETE | /deliveries/:id/records/:itemId/photo | multipart field `photo` |
@@ -49,7 +49,7 @@ The Blueprint uses `npm ci --include=dev && npm run build`, `npm start`, and `/h
 - **DB lockdown**: RLS enabled with no policies + revoked grants → the anon key reads nothing. Storage bucket is private.
 - **Sessions**: Supabase tokens live in `HttpOnly; Secure` cookies — never in JS or localStorage. Production uses `SameSite=None` for cross-origin frontend/API requests; development uses `SameSite=Strict`. Refresh cookie is scoped to `/auth`.
 - **CSRF**: double-submit token + strict `Origin` check on every non-GET request. Frontend API calls must include credentials. If the browser blocks third-party cookies, deploy frontend and API on the same site (e.g. `app.example.com` + `api.example.com`).
-- **AuthZ**: every delivery query is scoped to the caller (inspector → own; admin → all). Foreign IDs return 404. Admin-only delete.
+- **AuthZ**: every delivery query is scoped to the caller (inspector → own; admin → all). Foreign IDs return 404. Delete follows the same scoping.
 - **Validation**: zod on all params/bodies, `.strict()` (no mass assignment), DB CHECK constraints as a second layer.
 - **Uploads**: ownership checked before buffering, size cap, real-format check, EXIF/GPS stripped, re-encoded, server-generated paths, signed URLs (5 min).
 - **Exports**: CSV cells beginning with `= + - @` are neutralised.

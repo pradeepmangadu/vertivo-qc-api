@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import { authorize } from '../../middleware/authorize.js';
 import { parse } from '../../middleware/validate.js';
 import { audit } from '../../services/audit.js';
 import { router as recordsRouter } from '../records/routes.js';
@@ -31,7 +30,8 @@ router.patch('/:id', async (req, res) => {
   res.json(await updateDelivery(id, req.user!, input));
 });
 
-router.delete('/:id', authorize('admin'), async (req, res) => {
+// Any signed-in user; softDeleteDelivery limits inspectors to their own deliveries.
+router.delete('/:id', async (req, res) => {
   const { id } = parse(idParams, req.params);
   await softDeleteDelivery(id, req.user!);
   await audit(req, 'delete', 'delivery', id);
