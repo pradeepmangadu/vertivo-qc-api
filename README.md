@@ -42,7 +42,7 @@ The Blueprint uses `npm ci --include=dev && npm run build`, `npm start`, and `/h
 | PUT | /deliveries/:id/records/:itemId | autosave target; `version` for existing rows |
 | POST/DELETE | /deliveries/:id/records/:itemId/photo | multipart field `photo` |
 | GET | /deliveries/:id/stats | total / checked / issues / per section |
-| GET | /deliveries/:id/export.csv · /backup.json | |
+| GET | /deliveries/:id/export.csv | |
 
 ## 5. Security notes
 - **Secrets**: `SUPABASE_SERVICE_ROLE_KEY` exists only here. `.env` is git-ignored; env is validated at boot and values are never logged.
